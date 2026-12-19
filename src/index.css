@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600&display=swap');
+
+:root {
+  --bg: rgb(38, 18, 48);
+  --fg: #ffe9f2;
+  --aksen: #ff9ec7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Nunito', system-ui, sans-serif;
+  transition: background 0.3s linear, color 0.4s ease;
+}
+
+.layar {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.baris {
+  font-family: 'Caveat', cursive;
+  font-weight: 500;
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  line-height: 1.25;
+  max-width: 18ch;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.baris.tampil {
+  opacity: 1;
+}
+
+.judul {
+  font-weight: 700;
+  font-size: clamp(3.4rem, 16vw, 7rem);
+  color: var(--aksen);
+}
+
+.petunjuk {
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+  opacity: 0.7;
+  animation: napas 2.4s ease-in-out infinite;
+}
+
+@keyframes napas {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.85;
+  }
+}
+
+.penutup {
+  gap: 1.4rem;
+}
+
+.kecil {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+}
+
+.tombol {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.9rem 2.2rem;
+  border: 2px solid var(--aksen);
+  border-radius: 999px;
+  background: var(--aksen);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tombol:hover {
+  transform: scale(1.04);
+}
+
+.tombol:active {
+  transform: scale(0.96);
+}
+
+.tombol:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 4px;
+}
+
+.hasil {
+  min-height: 4.5rem;
+  max-width: 28ch;
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 5.5vw, 2.3rem);
+  line-height: 1.25;
+  animation: muncul 0.5s ease;
+}
+
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tanda {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+.hujan {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hujan span {
+  position: absolute;
+  bottom: -40px;
+  animation-name: naik;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes naik {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-105vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baris {
+    opacity: 1;
+    transition: none;
+  }
+  .petunjuk,
+  .hasil,
+  .hujan span {
+    animation: none;
+  }
+}
